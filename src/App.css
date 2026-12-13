@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #ffffff;
+  color: #151515;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+.app-header {
+  padding: 18px 32px;
+  border-bottom: 5px solid #607df0;
+  background: #ffffff;
+}
+
+.app-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: #607df0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  gap: 0;
+}
+
+.player-section {
+  flex: 1;
+  padding: 32px;
+}
+
+.player-section video {
+  border-radius: 12px;
+  background: #ffffff;
+  width: 100%;
+}
+
+.player-wrap { margin-bottom: 16px; }
+
+.now-playing {
+  font-size: 20px;
+  font-weight: 600;
+  color: #151515;
+  margin-top: 16px;
+}
+
+.no-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: #555570;
+  font-size: 16px;
+  border: 2px dashed #2a2a35;
+  border-radius: 12px;
+}
+
+.playlist {
+  width: 300px;
+  background: #f7f7f7;
+  border-left: 1px solid #f7f7f7;
+  padding: 24px 16px;
+}
+
+.playlist-header {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.playlist-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #607df0;
+  padding: 0 4px;
+}
+
+.folder-filter {
+  width: 100%;
+}
+
+.folder-select {
+  width: 100%;
+  background: #18181f;
+  border: 1px solid #2a2a35;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #151515;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238888aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+}
+
+.folder-select:focus {
+  border-color: #7c6dfa;
+}
+
+.playlist-scroll {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: calc(100vh - 250px);
+  padding-right: 4px;
+}
+
+.playlist-scroll::-webkit-scrollbar { width: 4px; }
+.playlist-scroll::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 10px; }
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 6px;
+}
+
+.playlist-item:hover { background: #18181f; }
+.playlist-item.active { background: rgba(124,109,250,0.15); }
+
+.playlist-thumb {
+  width: 38px; height: 38px;
+  background: #18181f;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  color: #7c6dfa;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.playlist-item.active .playlist-thumb { background: #7c6dfa; color: #fff; }
+
+.playlist-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #151515;
+  margin-bottom: 3px;
+}
+
+.playlist-badge {
+  font-size: 10px;
+  color: #555570;
+  font-family: 'Space Mono', monospace;
+}
+
+.playlist-pdf-status {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.playlist-pdf-status a {
+  color: #7c6dfa;
+  text-decoration: none;
+}
+
+.playlist-pdf-status a:hover {
+  text-decoration: underline;
+}
+
+.pdf-none {
+  color: #8888aa;
+}
+
+.pdf-section {
+  margin-top: 20px;
+}
+
+.pdf-download-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #7c6dfa 0%, #5a52d5 100%);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pdf-download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 109, 250, 0.3);
+}
+
+@media (max-width: 768px) {
+  .app-body { flex-direction: column; }
+  .playlist { width: 100%; border-left: none; border-top: 1px solid #ffffff; }
+  .player-section { padding: 16px; }
+}
+
+/* AmazDraw light client theme */
+.app { background: #fff; }
+.app-body { border: 1px solid #e2e2e2; border-top: 0; }
+.player-section { min-width: 0; padding: 24px; background: #fff; }
+.no-video { height: 360px; flex-direction: column; gap: 24px; background: #f7f7f7; border: 2px dashed #607df0; border-radius: 16px; color: #666; font-size: 22px; text-align: center; padding: 20px; }
+.empty-play-icon { width: 96px; height: 96px; border-radius: 50%; background: #607df0; color: #111; display: grid; place-items: center; }
+.empty-play-icon svg { width: 40px; height: 40px; }
+.playlist { width: 26%; flex-shrink: 0; min-width: 280px; padding: 0; background: #f7f7f7; border-left: 1px solid #ddd; }
+.playlist-header { background: #607df0; padding: 26px 24px; margin: 0; }
+.playlist-title { color: #111; font-size: 26px; font-weight: 700; letter-spacing: 0; padding: 0; overflow-wrap: anywhere; }
+.playlist-scroll { padding: 24px 16px; max-height: calc(100vh - 160px); }
+.folder-card { display: flex; align-items: center; gap: 18px; padding: 20px; background: #fff; border: 2px solid #607df0; border-radius: 16px; cursor: pointer; margin-bottom: 12px; transition: background .2s; }
+.folder-card:hover { background: #fff4d0; }
+.folder-icon { width: 34px; height: 34px; flex-shrink: 0; color: #111; }
+.folder-info { min-width: 0; overflow-wrap: anywhere; }
+.folder-name { font-size: 26px; font-weight: 700; color: #111; }
+.folder-count { font-size: 22px; color: #555; }
+.playlist-item { background: #fff; border: 1px solid #e1e1e1; }
+.playlist-item:hover, .playlist-item.active { background: #fff4d0; border-color: #607df0; }
+.playlist-thumb, .playlist-item.active .playlist-thumb { background: #607df0; color: #111; }
+.playlist-name { color: #151515; overflow-wrap: anywhere; }
+.playlist-info { min-width: 0; }
+.playlist-pdf-status a { color: #805600; }
+.pdf-none { color: #666; }
+@media (max-width: 768px) {
+  .player-section { padding: 16px; }
+  .no-video { height: 250px; font-size: 17px; gap: 16px; }
+  .empty-play-icon { width: 64px; height: 64px; }
+  .empty-play-icon svg { width: 32px; height: 32px; }
+  .playlist { width: 100%; min-width: 0; border-left: 0; border-top: 1px solid #ddd; }
+  .playlist-header { padding: 18px; }
+  .playlist-title, .folder-name { font-size: 20px; }
+  .folder-count { font-size: 16px; }
+  .playlist-scroll { max-height: none; padding: 16px; }
+}
+
+/* Folder title and video count */
+.folder-card .folder-name,
+.folder-card .folder-count {
+  color: #000000 !important;
+}
